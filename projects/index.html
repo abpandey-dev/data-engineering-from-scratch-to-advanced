@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guided Projects · Data Engineering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=JetBrains+Mono:wght@600&display=swap">
+<style>
+:root {
+  --paper: #EEF2F5; --grid: rgba(20, 60, 110, 0.06); --surface: #FFFFFF;
+  --ink: #14213A; --muted: #586980; --line: #D3DCE5; --accent: #0F766E; --chip: #E3F1EF;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #0D141C; --grid: rgba(140, 180, 230, 0.05); --surface: #151F2B; --ink: #E4ECF4; --muted: #93A3B7; --line: #26354A; --accent: #3CC2B4; --chip: #1B2F33; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; color: var(--ink); font: 16px/1.6 "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  background-color: var(--paper);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+main {
+  max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px;
+  padding-block: 48px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.back { font: 600 13px "JetBrains Mono", ui-monospace, monospace; color: var(--accent); text-decoration: none; }
+.eyebrow { font: 600 12px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0; }
+h1 { font: 800 clamp(2.2rem, 6vw, 3.2rem)/1.05 "Bricolage Grotesque", system-ui, sans-serif; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+p { margin: 0; max-width: 66ch; color: var(--muted); }
+ol { margin: 0; padding-left: 1.2em; color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.card { display: flex; flex-direction: column; gap: 10px; padding: 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.card h2 { font: 800 1.35rem/1.15 "Bricolage Grotesque", system-ui, sans-serif; margin: 0; color: var(--ink); }
+.meta { font: 600 12px "JetBrains Mono", ui-monospace, monospace; color: var(--accent); }
+.skills { display: flex; flex-wrap: wrap; gap: 6px; }
+.skills span { font-size: 12.5px; padding: 2px 8px; border-radius: 999px; background: var(--chip); color: var(--ink); }
+.links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: auto; }
+.links a { font: 600 13px "JetBrains Mono", ui-monospace, monospace; color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../course/">← Back to the course</a>
+  <p class="eyebrow">Portfolio · Guided projects</p>
+  <h1>Guided Data Engineering Projects</h1>
+  <p>Six end-to-end pipeline projects modelled on real data engineering work: a warehouse, CDC into a lake, streaming metrics, an orchestrator, data observability and RAG ingestion. Each has a business brief, realistic data, 6–8 milestones whose answers are checked automatically, hints, a hidden reference solution, a report template, resume bullets and the interview questions you'll be asked about it. Open any of them in Google Colab — nothing to install.</p>
+  <ol>
+    <li>Run the first cell, read the brief, and work milestone by milestone until every check shows ✅.</li>
+    <li>Write the short report at the end in your own words.</li>
+    <li>Publish the notebook on your GitHub with a README: problem, data, approach, results, next steps.</li>
+  </ol>
+  <div class="cards">
+    <article class="card">
+      <p class="meta">Project 1 · Data Engineer / Analytics Engineer · Intermediate · ~8–10 h</p>
+      <h2>Batch Warehouse: From Messy Exports to a Star Schema</h2>
+      <p>Turn messy order exports into a tested star schema: profile, dedupe and quarantine bad rows, build a date dimension and an SCD type 2 customer dimension, join a fact table point-in-time in SQL, write data tests, make loads idempotent and publish a KPI mart.</p>
+      <p class="skills"><span>data profiling</span> <span>deduplication</span> <span>quarantine</span> <span>star schema</span> <span>SCD type 2</span> <span>SQL joins</span> <span>data tests</span> <span>idempotent loads</span> <span>SQLite</span></p>
+      <p class="links"><a href="https://colab.research.google.com/github/abpandey-dev/data-engineering-from-scratch-to-advanced/blob/main/projects/01_batch-warehouse.ipynb">Open in Colab →</a> <a href="https://github.com/abpandey-dev/data-engineering-from-scratch-to-advanced/blob/main/projects/01_batch-warehouse.ipynb">View on GitHub</a></p>
+    </article>
+    <article class="card">
+      <p class="meta">Project 2 · Data Engineer / Platform Engineer · Advanced · ~8–10 h</p>
+      <h2>Change Data Capture Into a Lakehouse Table</h2>
+      <p>Replicate a live database table into a lake from its change stream: handle the snapshot hand-off, duplicate and out-of-order events, upserts and deletes, prove the copy matches the source, add time travel, plan compaction and classify schema changes.</p>
+      <p class="skills"><span>CDC</span> <span>Debezium-style events</span> <span>log sequence numbers</span> <span>upserts and deletes</span> <span>reconciliation</span> <span>time travel</span> <span>compaction</span> <span>schema evolution</span></p>
+      <p class="links"><a href="https://colab.research.google.com/github/abpandey-dev/data-engineering-from-scratch-to-advanced/blob/main/projects/02_cdc-to-lake.ipynb">Open in Colab →</a> <a href="https://github.com/abpandey-dev/data-engineering-from-scratch-to-advanced/blob/main/projects/02_cdc-to-lake.ipynb">View on GitHub</a></p>
+    </article>
+    <article class="card">
+      <p class="meta">Project 3 · Data Engineer (Streaming) · Advanced · ~8–10 h</p>
+      <h2>Real-Time Clickstream Metrics That Stay Correct</h2>
+      <p>Build live website metrics from a click stream: measure lateness, count tumbling windows by event time, trade latency for completeness with watermarks, sessionize users, prove exactly-once results across a crash with checkpoints, and compute a live funnel.</p>
+      <p class="skills"><span>event time vs processing time</span> <span>tumbling and hopping windows</span> <span>watermarks</span> <span>late data</span> <span>sessionization</span> <span>checkpoints</span> <span>exactly-once</span> <span>funnels</span></p>
+      <p class="links"><a href="https://colab.research.google.com/github/abpandey-dev/data-engineering-from-scratch-to-advanced/blob/main/projects/03_streaming-metrics.ipynb">Open in Colab →</a> <a href="https://github.com/abpandey-dev/data-engineering-from-scratch-to-advanced/blob/main/projects/03_streaming-metrics.ipynb">View on GitHub</a></p>
+    </article>
+    <article class="card">
+      <p class="meta">Project 4 · Data Engineer / Platform Engineer · Intermediate · ~6–8 h</p>
+      <h2>Build a Mini Airflow: DAGs, Retries, Backfills and SLAs</h2>
+      <p>Understand orchestration by building its core: parse a DAG and catch cycles, find the critical path, schedule tasks on limited workers, propagate retries and failures, plan a backfill, find SLA misses and their cause, and trigger DAGs from dataset updates.</p>
+      <p class="skills"><span>DAGs</span> <span>topological sort</span> <span>critical path</span> <span>worker slots</span> <span>retries</span> <span>upstream_failed</span> <span>backfill</span> <span>SLAs</span> <span>dataset triggers</span></p>
+      <p class="links"><a href="https://colab.research.google.com/github/abpandey-dev/data-engineering-from-scratch-to-advanced/blob/main/projects/04_pipeline-orchestrator.ipynb">Open in Colab →</a> <a href="https://github.com/abpandey-dev/data-engineering-from-scratch-to-advanced/blob/main/projects/04_pipeline-orchestrator.ipynb">View on GitHub</a></p>
+    </article>
+    <article class="card">
+      <p class="meta">Project 5 · Data Engineer / Data Reliability Engineer · Intermediate · ~6–8 h</p>
+      <h2>Data Observability: Catch Bad Data Before the Business Does</h2>
+      <p>Build the monitors behind a data observability tool: freshness, volume anomalies with and without weekly seasonality, null-rate spikes, schema drift, lineage-based impact analysis and alert grouping by root cause.</p>
+      <p class="skills"><span>freshness SLAs</span> <span>volume anomaly detection</span> <span>seasonality</span> <span>null-rate monitors</span> <span>schema drift</span> <span>lineage</span> <span>impact analysis</span> <span>alert routing</span></p>
+      <p class="links"><a href="https://colab.research.google.com/github/abpandey-dev/data-engineering-from-scratch-to-advanced/blob/main/projects/05_data-observability.ipynb">Open in Colab →</a> <a href="https://github.com/abpandey-dev/data-engineering-from-scratch-to-advanced/blob/main/projects/05_data-observability.ipynb">View on GitHub</a></p>
+    </article>
+    <article class="card">
+      <p class="meta">Project 6 · Data Engineer for AI / ML Platform Engineer · Advanced · ~8–10 h</p>
+      <h2>RAG Ingestion: Keep an AI Assistant&#x27;s Knowledge Fresh</h2>
+      <p>Build the data pipeline behind a RAG assistant: clean and redact documents, chunk them by structure, plan incremental re-embedding with content hashes, keep the vector index in sync with edits and deletes, measure retrieval recall for a fresh vs stale index, and estimate embedding cost.</p>
+      <p class="skills"><span>text cleaning</span> <span>PII redaction</span> <span>chunking</span> <span>content hashing</span> <span>incremental embedding</span> <span>vector index upserts and deletes</span> <span>recall@k</span> <span>cost estimation</span></p>
+      <p class="links"><a href="https://colab.research.google.com/github/abpandey-dev/data-engineering-from-scratch-to-advanced/blob/main/projects/06_rag-ingestion.ipynb">Open in Colab →</a> <a href="https://github.com/abpandey-dev/data-engineering-from-scratch-to-advanced/blob/main/projects/06_rag-ingestion.ipynb">View on GitHub</a></p>
+    </article>
+  </div>
+</main>
+</body>
+</html>

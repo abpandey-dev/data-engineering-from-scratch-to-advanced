@@ -1,0 +1,21 @@
+question,doc_id,answer
+How does billing policy work?,D000,billing policy
+How does shipping limits work?,D009,shipping limits
+How does warranty limits work?,D017,warranty limits
+How does delivery limits work?,D021,delivery limits
+How does coupon errors work?,D030,coupon errors
+How does refund errors work?,D038,refund errors
+How does billing errors work?,D002,billing errors
+How does shipping setup work?,D011,shipping setup
+How does account errors work?,D026,account errors
+How does subscription setup work?,D035,subscription setup
+Which code does the billing setup rule use from December?,D003,Z1bil
+Which code does the password setup rule use from December?,D007,Z2pas
+Which code does the invoice policy rule use from December?,D012,Z3inv
+Which code does the warranty errors rule use from December?,D018,Z4war
+Which code does the delivery errors rule use from December?,D022,Z5del
+Which code does the account setup rule use from December?,D027,Z6acc
+Tell me about loyalty policy,D040,loyalty policy
+Tell me about loyalty limits,D041,loyalty limits
+Tell me about giftcard setup,D042,giftcard setup
+Tell me about giftcard errors,D043,giftcard errors

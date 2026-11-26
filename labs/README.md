@@ -9,7 +9,7 @@ The Spark lab also runs in [Google Colab](https://colab.research.google.com/gith
 
 ## Build these yourself
 
-Real skill comes from building and debugging, so after the course, build these on free or synthetic data. Never use your employer's data.
+Start with the [guided projects](../projects/README.md): the same systems, broken into checked milestones that run in Colab. Then rebuild them on the real tools below, using free or synthetic data. Never use your employer's data.
 
 1. **Batch warehouse:** public data → S3 or local Parquet → dbt star schema → tests → a dashboard, scheduled with Airflow.
 2. **CDC to a lake:** PostgreSQL → Debezium → Kafka → Spark → Iceberg, with deletes handled, using Docker Compose.

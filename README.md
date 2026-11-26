@@ -2,7 +2,7 @@
 
 A complete course for becoming a strong data engineer, with no experience needed. It starts at "what is a pipeline?" and goes to designing whole data platforms. Every idea is worked with real numbers, and every answer is tested before publishing.
 
-**[Open the course](https://abpandey-dev.github.io/data-engineering-from-scratch-to-advanced/course/)** · **[SQL IDE](https://abpandey-dev.github.io/data-engineering-from-scratch-to-advanced/ide/sql.html)** · **[Start Here notebook](notebooks/00_START_HERE.ipynb)** · **[All notebooks](notebooks/README.md)** · **[Labs](labs/README.md)**
+**[Open the course](https://abpandey-dev.github.io/data-engineering-from-scratch-to-advanced/course/)** · **[SQL IDE](https://abpandey-dev.github.io/data-engineering-from-scratch-to-advanced/ide/sql.html)** · **[Start Here notebook](notebooks/00_START_HERE.ipynb)** · **[All notebooks](notebooks/README.md)** · **[Guided projects](projects/README.md)** · **[Labs](labs/README.md)**
 
 ![How the course works](docs/how-it-works.svg)
 
@@ -15,7 +15,8 @@ A complete course for becoming a strong data engineer, with no experience needed
 | [**Website**](https://abpandey-dev.github.io/data-engineering-from-scratch-to-advanced/course/) | visual learning | theory, lessons, and watching answers run line by line, in the browser |
 | [**SQL IDE**](https://abpandey-dev.github.io/data-engineering-from-scratch-to-advanced/ide/sql.html) | practising SQL | real SQL in your browser on 4 sample databases, with 43 questions that check your answer |
 | [**Notebooks**](notebooks/README.md) | working through it, teacher-style | self-checking practice, hidden hints and answers. Open in Colab with nothing to install |
-| [**Labs**](labs/README.md) | building | a complete pipeline, real PySpark, and 5 projects to build yourself |
+| [**Guided projects**](projects/README.md) | portfolio work | 6 end-to-end pipeline projects with checked milestones, hidden solutions, resume bullets and interview questions. Open in Colab |
+| [**Labs**](labs/README.md) | building | a complete pipeline, real PySpark, and ideas to rebuild the projects on real tools |
 
 ## All the question types
 
@@ -69,7 +70,20 @@ Spark, Kafka and Airflow can't run in a browser, so practice questions model how
 - **Shown as text and not run here:** Airflow, Kafka, dbt, Structured Streaming and AWS snippets, as they need running services. Check them against current documentation before relying on them.
 - **Prices in the questions are made up,** for practising the sums.
 
-No course can make someone top 2% by itself. That also takes building real systems and fixing them when they break. This course gives you the understanding and the practice; [the labs](labs/README.md) get you started on the rest.
+No course can make someone top 2% by itself. That also takes building real systems and fixing them when they break. This course gives you the understanding and the practice; [the guided projects](projects/README.md) and [the labs](labs/README.md) get you started on the rest.
+
+## Guided projects
+
+Six portfolio projects modelled on real data engineering work. Each is a notebook with a business brief, realistic data, 7–8 milestones whose answers are **checked automatically**, hints, hidden reference solutions, a write-up template, resume bullets and interview questions. They run in pandas and SQLite, so they open in Colab with nothing to install. Each one ends with how to rebuild it on the real tools. **[Web page](https://abpandey-dev.github.io/data-engineering-from-scratch-to-advanced/projects/)** · **[List](projects/README.md)**
+
+| # | Project | You build |
+|---|---|---|
+| 1 | [Batch Warehouse](projects/01_batch-warehouse.ipynb) | profiling, dedupe and quarantine, `dim_date`, SCD type 2 customers, a point-in-time fact table in SQL, data tests, idempotent loads, a KPI mart |
+| 2 | [CDC Into a Lakehouse Table](projects/02_cdc-to-lake.ipynb) | snapshot hand-off by LSN, dedupe and ordering, upserts and deletes, reconciliation against the source, time travel, compaction, schema-change rules |
+| 3 | [Real-Time Clickstream Metrics](projects/03_streaming-metrics.ipynb) | event-time windows, watermarks and late data, sessionization, crash recovery with exactly-once checkpoints, hopping windows, a live funnel |
+| 4 | [Build a Mini Airflow](projects/04_pipeline-orchestrator.ipynb) | DAG ordering and cycle detection, the critical path, worker-limited scheduling, retries and `upstream_failed`, backfills, an SLA investigation, dataset triggers |
+| 5 | [Data Observability](projects/05_data-observability.ipynb) | freshness, seasonal volume anomalies, null-rate and schema-drift monitors, lineage impact analysis, alerts grouped into incidents |
+| 6 | [RAG Ingestion](projects/06_rag-ingestion.ipynb) | cleaning and PII redaction, chunking, content-hash incremental embedding, an index kept in sync with deletes, recall for a fresh vs stale index, cost per year |
 
 ## Run it locally
 

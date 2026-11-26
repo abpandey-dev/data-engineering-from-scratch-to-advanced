@@ -1,0 +1,17 @@
+upstream,downstream
+orders,stg_orders
+customers,stg_customers
+payments,stg_payments
+clicks,stg_clicks
+products,stg_products
+stg_orders,fct_sales
+stg_customers,fct_sales
+stg_products,fct_sales
+stg_payments,fct_payments
+stg_orders,fct_payments
+stg_clicks,fct_sessions
+fct_sales,dash_revenue
+fct_sales,dash_growth
+fct_sessions,dash_growth
+fct_payments,dash_finance
+fct_sales,ml_churn_features
